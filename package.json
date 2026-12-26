@@ -1,0 +1,15 @@
+{
+  "name": "wage-line-agentic-site",
+  "version": "1.0.0",
+  "description": "Wage Line: an open agentic website that checks a job's pay and hours in Korea against the Labor Standards Act and the minimum wage.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"site/tests/*.test.mjs\"",
+    "serve": "node _ref_agentic-web/skills/agentify-website/scripts/serve_site.mjs site --port 8088 --host 127.0.0.1",
+    "build:network": "node _ref_agentic-web/skills/agentify-website/scripts/build_network.mjs site/wage_line.hocon --manifest site/agent-manifest.json --runtime site/runtime",
+    "check:network": "node _ref_agentic-web/skills/agentify-website/scripts/build_network.mjs site/wage_line.hocon --manifest site/agent-manifest.json --runtime site/runtime --check"
+  }
+}

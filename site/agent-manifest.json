@@ -1,0 +1,85 @@
+{
+  "brand": "Wage Line Assistant",
+  "networks": [
+    {
+      "name": "wage_line",
+      "front_man": "wage_line_assistant",
+      "hocon": "./wage_line.network.json",
+      "description": "Check a job's pay and hours in Korea against the Labor Standards Act and the minimum wage, and get the Korean sentence to send the employer with the article number.",
+      "tags": [
+        "agentified-website",
+        "korea",
+        "labor-law",
+        "wage"
+      ],
+      "sample_queries": [
+        "I work 5 days a week, 9 hours a day with a 30-minute break, and I am paid 9,800 won an hour. Is that legal?",
+        "My monthly salary is 2,100,000 won for 6 days a week and 8 hours a day. What is the minimum I must be paid in 2027?",
+        "I worked 10 hours of overtime this week and the company pays nothing extra. What is owed?",
+        "My boss has not paid my last two months of wages. What should I do?",
+        "What does the law say about rest breaks on a 9-hour shift?",
+        "Can you file a complaint for me and call my boss?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local actions only. This site calls no partner sites; its three reads are shared for other agent sites through the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "wage_line",
+    "front_man": "wage_line_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#123a2e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "wage_line",
+        "front_man": "wage_line_assistant",
+        "aliases": [
+          "wage_line",
+          "wage_line_assistant"
+        ],
+        "url": "wage_line"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rulebook",
+      "check_pay",
+      "get_next_steps",
+      "get_page_state",
+      "save_check",
+      "unsave_check"
+    ]
+  }
+}

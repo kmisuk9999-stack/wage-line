@@ -1,0 +1,16 @@
+# Netlify-style headers. Keep the CORS header on the public agent files and the CSP on
+# the coded-tool sandbox worker, as the spec and the agentify skill ask.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/wage_line.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

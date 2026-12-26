@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wage Line · Check your pay against Korea's Labor Standards Act</title>
+  <meta name="description" content="Wage Line checks a job's pay and hours against Korea's Labor Standards Act and minimum wage, in plain English, inside your browser. It writes the Korean sentence to send your employer, with the article number.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#check">Skip to the pay check</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#top" aria-label="Wage Line home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="7" fill="#123a2e"/>
+          <path d="M8 9h2l1.6 10.2L13.4 11h1.8l1.8 8.2L18.6 9h2l-2.6 14h-1.9l-1.8-7.9-1.8 7.9H10.6L8 9z" fill="#f4efe2"/>
+        </svg>
+        <span>Wage&nbsp;Line</span>
+      </a>
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#check">Check your pay</a>
+        <a href="#rules">The rules</a>
+        <a href="#late">If pay is late</a>
+        <a href="#assistant">Ask</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Korea · Labor Standards Act · 2026 and 2027 minimum wage</p>
+        <h1>Your pay, read against the law. Say it in Korean, with the article number.</h1>
+        <p class="lede">
+          Wage Line turns your wage and hours into the exact amount the law requires, the article it comes from,
+          and a short Korean message you can send your boss. The arithmetic runs in your browser. You do not sign in,
+          and you do not type your name.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#check">Check my pay</a>
+          <a class="button ghost" href="#rules">Read the rules first</a>
+        </div>
+        <ul class="hero-facts" aria-label="What this site covers">
+          <li><strong>10,700 won</strong> an hour from 1 Jan 2027 (10,320 won in 2026)</li>
+          <li><strong>50% extra</strong> on overtime, night and holiday work</li>
+          <li><strong>Free</strong>, no account, nothing stored</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="check" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Step 1</p>
+          <h2>Check your pay</h2>
+          <p class="sub">Enter what your contract or your payslip says. Leave a field at zero if it does not apply. Every figure below is worked out by code from the Korean statute, not by an AI.</p>
+        </div>
+
+        <div class="check-grid">
+          <form id="check-form" class="card form" novalidate>
+            <fieldset>
+              <legend>How you are paid</legend>
+              <div class="field-row">
+                <label for="pay-type">Pay is stated</label>
+                <select id="pay-type" name="payType">
+                  <option value="hourly" selected>Per hour</option>
+                  <option value="monthly">Per month</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="pay-amount">Amount in won</label>
+                <input id="pay-amount" name="payAmount" type="number" inputmode="numeric" min="1" max="100000000" step="10" value="10320" required>
+              </div>
+              <p class="hint">Base pay only. Do not include overtime or premium pay in this number.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your normal week</legend>
+              <div class="field-row">
+                <label for="days-per-week">Days a week</label>
+                <input id="days-per-week" name="daysPerWeek" type="number" inputmode="numeric" min="1" max="7" step="1" value="5">
+              </div>
+              <div class="field-row">
+                <label for="hours-per-day">Hours a day, before breaks</label>
+                <input id="hours-per-day" name="hoursPerDay" type="number" inputmode="decimal" min="0.5" max="16" step="0.5" value="8">
+              </div>
+              <div class="field-row">
+                <label for="break-minutes">Rest break a day, in minutes</label>
+                <input id="break-minutes" name="breakMinutes" type="number" inputmode="numeric" min="0" max="480" step="5" value="60">
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Extra hours in a week</legend>
+              <div class="field-row">
+                <label for="overtime-hours">Overtime hours</label>
+                <input id="overtime-hours" name="overtimeHoursPerWeek" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="0">
+              </div>
+              <div class="field-row">
+                <label for="night-hours">Night hours (22:00 to 06:00)</label>
+                <input id="night-hours" name="nightHoursPerWeek" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="0">
+              </div>
+              <div class="field-row">
+                <label for="holiday-hours">Hours worked on your weekly holiday</label>
+                <input id="holiday-hours" name="holidayHoursPerWeek" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="0">
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your job</legend>
+              <div class="field-row">
+                <label for="employees">Employees at the workplace</label>
+                <select id="employees" name="employees">
+                  <option value="fiveOrMore" selected>5 or more</option>
+                  <option value="underFive">Fewer than 5</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="pay-year">Pay period</label>
+                <select id="pay-year" name="payYear">
+                  <option value="2027" selected>2027 · 10,700 won</option>
+                  <option value="2026">2026 · 10,320 won</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="tenure-months">Months in this job so far</label>
+                <input id="tenure-months" name="tenureMonths" type="number" inputmode="numeric" min="0" max="600" step="1" value="0">
+              </div>
+              <div class="check-row">
+                <input id="probation" name="probation" type="checkbox">
+                <label for="probation">First three months of a probation period on a contract of one year or more</label>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button id="check-submit" class="button" type="submit">Check my pay</button>
+              <button id="check-reset" class="button ghost" type="button">Clear</button>
+            </div>
+            <p id="check-error" class="error" role="alert" hidden></p>
+          </form>
+
+          <div class="result" aria-live="polite">
+            <div id="check-empty" class="card empty">
+              <h3>What you will get</h3>
+              <ol class="plain-steps">
+                <li>The least you must be paid for your hours, and whether your pay is below it.</li>
+                <li>The extra owed for overtime, night work and holiday work.</li>
+                <li>The Korean sentence to send your employer, with the article number.</li>
+                <li>What to do next if the money is not paid.</li>
+              </ol>
+              <p class="hint">This is an information tool, not legal advice. The Korean text of the statutes controls.</p>
+            </div>
+            <div id="check-result" class="card result-card" hidden></div>
+            <div id="saved" class="card saved" hidden>
+              <h3>Saved checks <span class="hint">(this browser only)</span></h3>
+              <div id="saved-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="band alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Step 2</p>
+          <h2>The rules this check uses</h2>
+          <p class="sub">Each row quotes the Korean statute that the code reads. Sources were opened on law.go.kr on 26 December 2026. The Korean quote is the law; the English line is a plain summary.</p>
+        </div>
+        <div id="rulebook" class="rulebook"></div>
+      </div>
+    </section>
+
+    <section id="late" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Step 3</p>
+          <h2>If your pay is late, or your contract is missing</h2>
+          <p class="sub">Pick the situation. These steps are free and open to foreign workers as well as Korean workers. Nothing here files anything for you.</p>
+        </div>
+        <div class="steps-wrap">
+          <div id="next-steps" class="steps"></div>
+          <aside class="help">
+            <h3>Where to call</h3>
+            <div id="help-lines"></div>
+            <p class="hint">Calls to 1350 are charged at the normal rate. 1345 and 132 are free or local-rate. Interpreters are available through 1345.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="band alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Step 4</p>
+          <h2>Ask the assistant</h2>
+          <p class="sub">
+            The assistant runs the same code as the form, inside your browser, with your own AI provider key.
+            You can also ask it to explain a result, or to read the rules for you. It is a published Open Agentic Web
+            network: other agent websites can call the same three read actions after their visitor agrees.
+          </p>
+        </div>
+
+        <div class="assistant-box">
+          <div class="assistant-note">
+            <p class="hint">Your first chat message can simply be your numbers, for example: “I work 5 days a week, 9 hours a day, 30 minutes break, and I am paid 9,800 won an hour.”</p>
+          </div>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The form above still works without it.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band note-band">
+      <div class="wrap narrow">
+        <h2>What this site is, and is not</h2>
+        <ul class="notes">
+          <li><strong>Not legal advice.</strong> Wage Line is an information tool built by one entrant for the Open Agentic Web Challenge. For your own case ask the Ministry of Employment and Labor (1350) or the Korea Legal Aid Corporation (132).</li>
+          <li><strong>What stays in your browser.</strong> The check is computed in this page. Nothing you type in the form is sent anywhere. The form does not save your answers. If you use the assistant, your messages and the page data it reads go to the LLM provider you choose in its settings.</li>
+          <li><strong>What the calculator assumes.</strong> A worker with a written or agreed schedule, paid an hourly or monthly base wage. It does not apply the minimum-wage exclusions for bonuses, meals and transport (Minimum Wage Act art. 6(4)), so a wage at or above the minimum here can still fall below it once those are counted the way the Act counts them. Allowances you receive on top of base pay can change the answer.</li>
+          <li><strong>Where the numbers come from.</strong> The Labor Standards Act (Act No. 21784, in force 10 December 2026), its Enforcement Decree, the Minimum Wage Act and the 2026-60 notice for 2027, all read on law.go.kr. Dates and article numbers are printed next to every rule.</li>
+          <li><strong>Open code.</strong> The page, the network file and the action bridge are public. Another agent website can call <code>check_pay</code>, <code>get_rulebook</code> and <code>get_next_steps</code> on its own visitor's key.</li>
+        </ul>
+        <p class="foot">Wage Line · an Open Agentic Web entry · built December 2026</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "wage_line",
+      "front_man": "wage_line_assistant",
+      "aliases": [
+        "wage_line",
+        "wage_line_assistant"
+      ],
+      "url": "wage_line"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
