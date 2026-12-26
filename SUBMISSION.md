@@ -13,7 +13,7 @@ YouTube video link. Everything here is in English, as the rules require.
 | "Try it out" URL | `https://wage-line.pages.dev/` |
 | Network URL (for the description) | `https://wage-line.pages.dev/wage_line` |
 | Demo video (YouTube) | `https://youtu.be/<id>` — still to record (under 2 minutes, entrant speaking) |
-| Repo (optional) | not published — the site is the deployed `site/` folder |
+| Repo (optional) | https://github.com/kmisuk9999-stack/wage-line |
 | Built with | HTML, CSS, JavaScript modules, JSON, Neuro SAN HOCON, Open Agentic Web MVP Profile 0.3, nsDeploy browser runtime (via the agentify-website skill), Web Crypto-free plain JS, Node.js `node:test` |
 | Tags | agentic-web, open-web, labor-law, korea, byok, multi-agent, site-actions |
 
