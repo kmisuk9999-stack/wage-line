@@ -119,9 +119,7 @@ site/                          the published site (this folder is the submission
   tests/scripted_model.mjs, stub_*.mjs   test doubles from the reference skill
 evidence/                      verification record (see section 7)
 SUBMISSION.md                  Devpost submission draft (English)
-FINAL_REVIEW_PROMPT.md         prompt package for top-model cross-review (Claude + GPT-6.3 Astra)
-RULES_AND_DECISION.md          rules re-verification and design decisions (Korean, internal)
-_ref_agentic-web/              local clone of the official starter repository (reference)
+scripts/serve.mjs              static server with the host headers (npm run serve, no dependencies)
 ```
 
 ## 5. Run it locally
@@ -130,12 +128,22 @@ Requires Node.js 22 or newer (tested on 24.11).
 
 ```shell
 # from this folder
-node _ref_agentic-web/skills/agentify-website/scripts/serve_site.mjs site --port 8088 --host 127.0.0.1
+npm run serve          # node scripts/serve.mjs site --port 8088 --host 127.0.0.1
 # then open http://127.0.0.1:8088/
 ```
 
-`serve_site.mjs` sends `Access-Control-Allow-Origin: *` on the public files and the CSP for
-`runtime/sandbox-worker.js`, as the spec asks.
+`scripts/serve.mjs` sends `Access-Control-Allow-Origin: *` on the public files and the CSP for
+`runtime/sandbox-worker.js`, as the spec asks. It reads the public file list from
+`agent-manifest.json`, has no dependencies, and runs on Node 22 or newer.
+
+The starter repository's own scripts (the reference server, `build_network.mjs` and the
+conformance checker) are not vendored in this repository. Fetch them once:
+
+```shell
+npm run setup:ref      # git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web _ref_agentic-web
+```
+
+The rebuild and conformance commands below run from that clone.
 
 The form and the rulebook work with no key. For the assistant, open **⚙ AI model settings**,
 paste an API key for the default provider (hosted Otari, model `alibaba/qwen3.8-flash`), or
@@ -144,6 +152,8 @@ choose another OpenAI-compatible provider in the panel and select **Save and sta
 after trying it select **Delete setup** and close the tab. Never paste a key into the chat.
 
 ### Rebuild the published files after editing the HOCON
+
+Run `npm run setup:ref` once first (see above). Then, from this folder:
 
 ```shell
 node _ref_agentic-web/skills/agentify-website/scripts/build_network.mjs site/wage_line.hocon \
@@ -165,6 +175,8 @@ and the bridge actions.
 
 ### Stage 1 conformance check (the official checker)
 
+Run `npm run setup:ref` once first. With `npm run serve` running in another terminal:
+
 ```shell
 node _ref_agentic-web/conformance/check_site.mjs http://127.0.0.1:8088/ --local-site \
   --chrome <chrome> --scripted-only
@@ -180,17 +192,20 @@ P4: no irreversible action; P5 no partner; P6 key only to the router).
 `CONFORMANCE_OTARI_API_KEY` runs it. On the judging batch the site will be checked over
 https with a real key.
 
-Two notes on this local run: this machine has no usable Chrome sandbox (unprivileged user
-namespaces are off), so `evidence/chrome-wrapper.sh` adds `--no-sandbox` and the shared
-library path for the local run only; the official checker and the judges never use that
-wrapper. And the test ran without a real provider key.
+Two notes on this local run: the build machine had no usable Chrome sandbox (unprivileged
+user namespaces are off) and a trimmed set of shared libraries, so the local runs passed
+`--chrome` a small launcher script kept outside this repository that adds `--no-sandbox` and
+the library path; the official checker and the judges never use that wrapper. And the test
+ran without a real provider key.
 
 ### Live HTTPS run (deployed site)
 
 ```shell
-node _ref_agentic-web/conformance/check_site.mjs https://wage-line.pages.dev/ \
-  --chrome "$PWD/evidence/chrome-wrapper.sh" --scripted-only
+node _ref_agentic-web/conformance/check_site.mjs https://wage-line.pages.dev/ --scripted-only
 ```
+
+(On the build machine the command also passed `--chrome` the local launcher described above;
+the checker itself is the one in the starter repository.)
 
 **Result: PASS** (`evidence/conformance-report-live.txt`, run 2026-12-26 against the deployed
 site on Chrome for Testing 159.0.8154.6): S1–S2 PASS (S2 is now https), M1–M5, L1, N1–N12,
@@ -226,7 +241,6 @@ The deployed headers were also checked with curl: `Access-Control-Allow-Origin: 
 
 | File | Content |
 |---|---|
-| `rules-reverified-2026-12-26.md` | Official rules re-read on 2026-12-26: dates, eligibility, requirements, judging, prizes |
 | `law-sources.md` | Statute sources, article list, help-line sources, limits |
 | `lsa_text.txt`, `enforcement_decree_text.txt`, `minwage_act_text.txt`, `minwage_decree_text.txt`, `retire_act_text.txt` (+ `_raw.html`) | Texts fetched from law.go.kr on 2026-12-26 |
 | `conformance-report.txt` | Official `check_site.mjs` output on the local server (files + page), result PASS |
@@ -234,7 +248,7 @@ The deployed headers were also checked with curl: `Access-Control-Allow-Origin: 
 | `test-output.txt` | `node --test "site/tests/*.test.mjs"` — 34 pass |
 | `screenshot-desktop.png`, `screenshot-mobile.png` | 1280 px and 390 px captures of the local page |
 | `screenshot-live.png` | Capture of the live https://wage-line.pages.dev/ page (2026-12-26) |
-| `chrome-wrapper.sh` | Local-only Chrome launcher used for the check on this machine |
+| `verification-notes.md` | How the checks were run on the build machine |
 
 ## 8. Hosting
 

@@ -8,8 +8,10 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test \"site/tests/*.test.mjs\"",
-    "serve": "node _ref_agentic-web/skills/agentify-website/scripts/serve_site.mjs site --port 8088 --host 127.0.0.1",
+    "serve": "node scripts/serve.mjs site --port 8088 --host 127.0.0.1",
+    "setup:ref": "git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web _ref_agentic-web",
     "build:network": "node _ref_agentic-web/skills/agentify-website/scripts/build_network.mjs site/wage_line.hocon --manifest site/agent-manifest.json --runtime site/runtime",
-    "check:network": "node _ref_agentic-web/skills/agentify-website/scripts/build_network.mjs site/wage_line.hocon --manifest site/agent-manifest.json --runtime site/runtime --check"
+    "check:network": "node _ref_agentic-web/skills/agentify-website/scripts/build_network.mjs site/wage_line.hocon --manifest site/agent-manifest.json --runtime site/runtime --check",
+    "conformance:live": "node _ref_agentic-web/conformance/check_site.mjs https://wage-line.pages.dev/ --scripted-only"
   }
 }

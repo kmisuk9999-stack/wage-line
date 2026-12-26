@@ -1,8 +1,7 @@
 # How the checks were run (2026-12-26, local Linux sandbox)
 
-Environment: Node v24.11.0 at `/workspace/tools/node24/bin/node`; Chrome for Testing 159.0.8154.6
-from Playwright's cache at `/workspace/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`;
-no network access to an LLM provider key (no Otari/OpenAI key was set or used).
+Environment: Node v24.11.0; Chrome for Testing 159.0.8154.6 (Chromium). No LLM provider key was
+set or used.
 
 ## Tests
 
@@ -19,23 +18,25 @@ it imports cleanly in Node; `site-actions.js` and the bridge are exercised throu
 
 ## Official Stage 1 conformance check
 
+Run `npm run setup:ref` once to clone the official starter repository into `_ref_agentic-web/`.
+Then, with the local server running (`npm run serve`):
+
 ```shell
-node _ref_agentic-web/skills/agentify-website/scripts/serve_site.mjs site --port 8088 --host 127.0.0.1 &
 node _ref_agentic-web/conformance/check_site.mjs http://127.0.0.1:8088/ --local-site \
-  --chrome work/cognizant-10k-1226/evidence/chrome-wrapper.sh --scripted-only
+  --chrome <chrome> --scripted-only
 # -> Result: PASS  (evidence/conformance-report.txt)
 ```
 
 Two local-only adaptations, neither used by judges:
 
 1. **Shared libraries.** The checker gives Chrome a trimmed environment (PATH, HOME, TMPDIR,
-   XDG_RUNTIME_DIR, CHROME_DEVEL_SANDBOX), so `evidence/chrome-wrapper.sh` adds
-   `LD_LIBRARY_PATH=/workspace/.local/chromelibs/usr/lib/x86_64-linux-gnu:/workspace/.local/chromelibs2/usr/lib/x86_64-linux-gnu`
-   where libnspr4, libnss3, libatk, libcairo, libpango, libcups and the rest live.
-2. **Sandbox.** This machine has `kernel.unprivileged_userns_clone = 0` and no root, so Chrome's
-   sandbox cannot start ("No usable sandbox!"). The wrapper adds `--no-sandbox` so the page
-   check can run here. The official checker itself never passes that flag; on a normal machine
-   or on the judging batch it runs with the sandbox on.
+   XDG_RUNTIME_DIR, CHROME_DEVEL_SANDBOX), so on the build machine a small launcher script,
+   kept outside this repository and passed with `--chrome`, added the `LD_LIBRARY_PATH` that
+   holds libnspr4, libnss3, libatk, libcairo, libpango, libcups and the rest.
+2. **Sandbox.** The build machine had `kernel.unprivileged_userns_clone = 0` and no root, so
+   Chrome's sandbox could not start ("No usable sandbox!"). The same local launcher added
+   `--no-sandbox` so the page check could run there. The official checker itself never passes
+   that flag; on a normal machine or on the judging batch it runs with the sandbox on.
 
 `--scripted-only` runs the scripted-model page check and skips the one real model request (`P2`
 gives an INFO). Setting `CONFORMANCE_OTARI_API_KEY` (or another `CONFORMANCE_*` key for the
@@ -55,5 +56,5 @@ provider the manifest names) would make that request; no key was available in th
 
 ## Screenshots
 
-`chrome-wrapper.sh --headless=new --screenshot=... --window-size=1280,4200 http://127.0.0.1:8088/`
-(and 390×3000 for mobile) while `serve_site.mjs` was running.
+Chrome headless (`--headless=new --screenshot=... --window-size=1280,4200` for the desktop
+page and 390×3000 for the mobile page) while `npm run serve` was running.
